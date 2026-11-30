@@ -7,7 +7,11 @@ which are annotated with 4 target values, representing measurements of solubilit
 organic solvents: water, ethanol, benzene, acetone. For this dataset it is important to note that not
 every element is annotated with all values. Most of the time, the target value vectors contain "NaN" fields
 which means that the downstream processing pipeline and graph neural network are able to handle this.
-
+Originally written by Jonas Teufel (https://github.com/aimat-lab/megan_multitask,
+MIT License, Copyright (c) 2023 Jonas Teufel). Modified by Payam Kalhor for the study
+comparing multitask (MT) and single-task (ST) MEGAN models: dataset path, target names,
+regression reference/limits and number of targets were adapted to the datasets used in
+that study.
 **CHANGELOG**
 
 0.1.0 - 16.12.2022 - Initial version
@@ -23,6 +27,7 @@ model creating and the training are now default hook implementations which can b
 sub-experiments. (2) It is now possible to run the experiment for multiple independent REPETITIONS.
 (3) The analysis code now generates a latex table which shows the average results for all the individual
 targets over all the repetitions.
+0.4.0 - 30.11.2026 - Payam Kalhor - Adapted for the MT vs. ST MEGAN study.
 """
 import os
 import warnings
