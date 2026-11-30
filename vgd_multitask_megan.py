@@ -83,7 +83,33 @@ VISUAL_GRAPH_DATASET_PATH = os.path.expanduser(os.environ.get('VGD_PATH', './org
 # The rest of them will be used for the test set.
 TRAIN_RATIO = 0.8
 # The number of target values for each graph in the dataset.
-NUM_TARGETS = 1
+# Settings for every available target: (regression reference, (lower limit, upper limit)).
+TARGET_SETTINGS = {
+    'acetone': (-0.89, (-4.00, +1.10)),
+    'Reaxys_Acetone': (-1.40, (-6.30, +0.80)),
+    'benzene': (-1.06, (-4.05, +1.10)),
+    'Reaxys_Benzene': (-1.43, (-5.20, +1.10)),
+    'ethanol': (-1.32, (-4.10, +1.10)),
+    'Reaxys_Ethanol': (-1.82, (-7.65, +0.15)),
+    'aqsol_cure': (-2.70, (-13.30, +2.30)),
+    'aqua_cure': (-2.48, (-11.35, +1.73)),
+    'AqueousSolu': (-2.68, (-13.32, +6.55)),
+    'curated_solubility_dataset': (-2.71, (-13.32, +2.30)),
+    'delaney': (-2.86, (-11.75, +1.73)),
+    'esol_cure': (-2.89, (-11.37, +1.73)),
+    'ochem_cure': (-2.35, (-12.23, +1.73)),
+    'phys_cure': (-2.41, (-12.21, +1.73)),
+    'water_solubility_data': (-2.95, (-12.95, +1.73)),
+    'front': (-2.71, (-18.22, +1.70)),
+    'Enthalpy': (-21.39, (-99.09, +160.13)),
+    'MP': (+63.00, (-188.00, +438.00)),
+    'FreeSolv': (-3.53, (-25.47, +3.43)),
+    'LogP': (+1.99, (-5.08, +11.29)),
+}
+# The targets used in this run, in the SAME ORDER as the target values in the dataset.
+# Single-task: one name, e.g. ['FreeSolv']. Multitask: several names.
+SELECTED_TARGETS = ['FreeSolv']
+NUM_TARGETS = len(SELECTED_TARGETS)
 # Whether the dataset already contains importance (explanation) ground truth annotations.
 # most of the time this will most likely not be the case
 HAS_IMPORTANCES: bool = False
@@ -94,28 +120,8 @@ HAS_GRAPH_ATTRIBUTES: bool = False
 EXAMPLES_RATIO: float = 0.2
 # The string names of the target values in the order in which they appear in the dataset as well
 # which will be used in the labels for the result visualizations
-TARGET_NAMES: t.List[str] = [
-#    'acetone',
-#    'Reaxys_Acetone',
-#    'benzene',
-#    'Reaxys_Benzene',
-#    'ethanol',
-#    'Reaxys_Ethanol',
-#    'aqsol_cure',
-#    'aqua_cure',
-#    'AqueousSolu',
-#    'curated_solubility_dataset',
-#    'delaney',
-#    'esol_cure',
-#    'ochem_cure',
-#    'phys_cure',
-#    'water_solubility_data',
-#    'front'
-#    'Enthalpy'
-#    'MP',
-    'FreeSolv',
-#    'LogP'
-]
+
+TARGET_NAMES: t.List[str] = list(SELECTED_TARGETS)
 
 # == MODEL PARAMETERS ==
 # These paremeters can be used to configure the model
@@ -152,50 +158,9 @@ SPARSITY_FACTOR: float = 5.0
 # network for the regression case. The regression limits should be as complete as possible. The reference
 # does not have to be in the middle, changing it will influence the development of the explanations quite
 # a bit.
-REGRESSION_REFERENCE = [
-#  -0.89,    # acetone
-#  -1.40,    # Reaxys_Acetone
-#  -1.06,    # benzene
-#  -1.43,    # Reaxys_Benzene
-#  -1.32,     # ethanol
-#  -1.82,     # Reaxys_Ethanol
-#  -2.70,     # aqsol_cure
-#  -2.48,     # aqua_cure
-#  -2.68,     # AqueousSolu
-#  -2.71,     # curated_solubility_dataset
-#  -2.86,     # delaney
-#  -2.89,     # esol_cure
-#  -2.35,     # ochem_cure
-#  -2.41,     # phys_cure
-#  -2.95,     # water_solubility_data
-#  -2.71,      # front
-#  -21.39,    # Enthalpy
-#  +63.00,    # MP
-  -3.53,     # FreeSolv
-#  +1.99      # LogP   
-]
-REGRESSION_LIMITS = [
-#    [-4.00, +1.100],        # acetone
-#    [-6.30, +0.800],        # Reaxys_Acetone
-#    [-4.05, +1.100],        # benzene
-#    [-5.20, +1.100],          # Reaxys_Benzene
-#    [-4.10, +1.100],       # ethanol
-#    [-7.65, +0.150],       # Reaxys_Ethanol
-#    [-13.30, +2.30],       # aqsol_cure
-#    [-11.35, +1.73],       # aqua_cure
-#    [-13.32, +6.55],      # AqueousSolu
-#    [-13.32, +2.30],      # curated_solubility_dataset
-#    [-11.75, +1.73],       # delaney
-#    [-11.37, +1.73],      # esol_cure
-#    [-12.23, +1.73],      # ochem_cure
-#    [-12.21, +1.73],      # phys_cure
-#    [-12.95, +1.73],      # water_solubility_data
-#    [-18.22, +1.70],       # front
-#    [-99.09, +160.13],    # Enthalpy
-#    [-188.00, +438.00],   # MP
-    [-25.47, +3.43],      # FreeSolv
-#    [-5.08, +11.29]       # LogP
-]
+
+REGRESSION_REFERENCE = [TARGET_SETTINGS[name][0] for name in TARGET_NAMES]
+REGRESSION_LIMITS = [list(TARGET_SETTINGS[name][1]) for name in TARGET_NAMES]
 
 # At the tail end of the network there is a MLP, which does the final prediction. This list defines the
 # depth of that MLP. Each element adds a layer and the values themselves dictate the hidden values.
