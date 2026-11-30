@@ -78,8 +78,8 @@ SHORT_DESCRIPTION = (
 # properties of the dataset such as the train test split for example.
 
 # The name of the visual graph dataset to use for this experiment.
-VISUAL_GRAPH_DATASET_PATH = os.path.expanduser('/home/payam/solubility/Jonas_multitask_3/visual_graph_datasets/visual_graph_datasets/experiments/results_FreeSolv/generate_molecule_multitask_dataset_from_csv/base/debug/organic_solvents')
-# The ratio of how many elements of the dataset are supposed to be used for the training dataset.
+# Path to the visual graph dataset folder. Set the environment variable VGD_PATH or edit this default.
+VISUAL_GRAPH_DATASET_PATH = os.path.expanduser(os.environ.get('VGD_PATH', './organic_solvents'))# The ratio of how many elements of the dataset are supposed to be used for the training dataset.
 # The rest of them will be used for the test set.
 TRAIN_RATIO = 0.8
 # The number of target values for each graph in the dataset.
