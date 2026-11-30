@@ -1,1 +1,54 @@
 # MT-ST-MEGAN
+
+Code accompanying the preprint **Multitask Neural Networks for Multi-Solvent Solubility
+Prediction: Joint Learning with Lipophilicity, Melting Point, and Hydration Free Energy**
+(P. Kalhor, 2026).
+This repository contains the script used to train multitask (MT) and single-task (ST)
+[MEGAN](https://arxiv.org/abs/2211.13236) graph neural network models on solubility (LogS),
+LogP, melting point and hydration free energy datasets.
+## Citation
+
+If you use this code, please cite:
+
+```bibtex
+@article{kalhor2026multitask,
+  title={Multitask Neural Networks for Multi-Solvent Solubility Prediction: Joint Learning with Lipophilicity, Melting Point, and Hydration Free Energy},
+  author={Kalhor, Payam},
+  year={2026}
+}
+```
+
+## Attribution
+
+The training script is based on the MEGAN multitask code by Jonas Teufel
+([aimat-lab/megan_multitask](https://github.com/aimat-lab/megan_multitask), MIT License) and
+uses the [graph_attention_student](https://github.com/aimat-lab/graph_attention_student)
+package. It was modified here for the MT vs. ST study. The original copyright notice is
+kept in `LICENSE` and in the script header.
+
+If you use this code, please also cite the MEGAN paper:
+
+J. Teufel, L. Torresi, P. Reiser, P. Friederich, *MEGAN: Multi-Explanation Graph Attention Network*, arXiv:2211.13236.
+
+## Requirements
+
+Python packages: `graph-attention-student`, `visual_graph_datasets`, `pycomex`, `kgcnn`,
+`tensorflow`, `scikit-learn`, `matplotlib`, `numpy`.
+
+## Usage
+
+1. Prepare the dataset in the Visual Graph Dataset (VGD) format.
+2. Set `VISUAL_GRAPH_DATASET_PATH` and the target settings (`TARGET_NAMES`,
+   `REGRESSION_REFERENCE`, `REGRESSION_LIMITS`, `NUM_TARGETS`) at the top of
+   `vgd_multitask_megan.py`.
+3. Run `python vgd_multitask_megan.py`.
+
+Results (metrics, plots, a LaTeX table) are written to `results/vgd_multitask_megan/`.
+
+## Data
+
+<to be completed: sources of the datasets and their licences>
+
+## License
+
+MIT License, see `LICENSE`. Copyright (c) 2023 Jonas Teufel, (c) 2026 Payam Kalhor.
