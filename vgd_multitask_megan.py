@@ -84,30 +84,32 @@ VISUAL_GRAPH_DATASET_PATH = os.path.expanduser(os.environ.get('VGD_PATH', './org
 TRAIN_RATIO = 0.8
 # The number of target values for each graph in the dataset.
 # Settings for every available target: (regression reference, (lower limit, upper limit)).
+# Settings for every available target: (regression reference, (lower limit, upper limit)).
+# Names follow the column names of solubilities.csv.
 TARGET_SETTINGS = {
-    'acetone': (-0.89, (-4.00, +1.10)),
-    'Reaxys_Acetone': (-1.40, (-6.30, +0.80)),
+    'ethanol': (-1.32, (-4.10, +1.10)),
+    'Reaxys_ethanol': (-1.82, (-7.65, +0.15)),
     'benzene': (-1.06, (-4.05, +1.10)),
     'Reaxys_Benzene': (-1.43, (-5.20, +1.10)),
-    'ethanol': (-1.32, (-4.10, +1.10)),
-    'Reaxys_Ethanol': (-1.82, (-7.65, +0.15)),
-    'aqsol_cure': (-2.70, (-13.30, +2.30)),
-    'aqua_cure': (-2.48, (-11.35, +1.73)),
-    'AqueousSolu': (-2.68, (-13.32, +6.55)),
-    'curated_solubility_dataset': (-2.71, (-13.32, +2.30)),
-    'delaney': (-2.86, (-11.75, +1.73)),
-    'esol_cure': (-2.89, (-11.37, +1.73)),
-    'ochem_cure': (-2.35, (-12.23, +1.73)),
-    'phys_cure': (-2.41, (-12.21, +1.73)),
+    'acetone': (-0.89, (-4.00, +1.10)),
+    'Reaxys_Acetone': (-1.40, (-6.30, +0.80)),
+    'methanol': (-0.77, (-3.10, +1.10)),
+    'acetonitrile': (-1.20, (-3.75, +0.75)),
+    'ethylacetate': (-1.00, (-3.50, +0.70)),
     'water_solubility_data': (-2.95, (-12.95, +1.73)),
-    'front': (-2.71, (-18.22, +1.70)),
+    'phys_cure': (-2.41, (-12.21, +1.73)),
+    'ochem_cure': (-2.35, (-12.23, +1.73)),
+    'delaney': (-2.86, (-11.75, +1.73)),
+    'curated-solubility-dataset': (-2.71, (-13.32, +2.30)),
+    'AqueousSolu': (-2.68, (-13.32, +6.55)),
+    'aqua_cure': (-2.48, (-11.35, +1.73)),
     'MP': (+63.00, (-188.00, +438.00)),
-    'FreeSolv': (-3.53, (-25.47, +3.43)),
     'LogP': (+1.99, (-5.08, +11.29)),
+    'FreeSol': (-3.53, (-25.47, +3.43)),
 }
 # The targets used in this run, in the SAME ORDER as the target values in the dataset.
-# Single-task: one name, e.g. ['FreeSolv']. Multitask: several names.
-SELECTED_TARGETS = ['FreeSolv']
+# Multitask: all 19 tasks (default). Single-task: one name, e.g. ['FreeSol'].
+SELECTED_TARGETS = list(TARGET_SETTINGS.keys())
 NUM_TARGETS = len(SELECTED_TARGETS)
 # Whether the dataset already contains importance (explanation) ground truth annotations.
 # most of the time this will most likely not be the case
