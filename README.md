@@ -46,9 +46,18 @@ Python packages: `graph-attention-student`, `visual_graph_datasets`, `pycomex`, 
 Results (metrics, plots, a LaTeX table) are written to `results/vgd_multitask_megan/`.
 
 ## Data
+This repository does **not** include the datasets. The 19 tasks are 16 solubility (LogS)
+datasets, LogP, melting point and hydration free energy. The original source and citation of
+every dataset are given in the preprint (see Citation above), in the section describing the
+data (Table 1). Each dataset has to be obtained from its original source
+under that source's licence and converted into the Visual Graph Dataset format (see the
+`visual_graph_datasets` package).
 
-<to be completed: sources of the datasets and their licences>
+Data from Reaxys (the `Reaxys_Acetone`, `Reaxys_Benzene` and `Reaxys_Ethanol` tasks) are
+proprietary and are not redistributed. Users with a Reaxys licence can retrieve them from Reaxys.
 
+The task names used in the script (for example `FreeSolv`, `delaney`, `MP`, `LogP`) are
+listed in `TARGET_SETTINGS` in `vgd_multitask_megan.py`.
 ## License
 
 MIT License, see `LICENSE`. Copyright (c) 2023 Jonas Teufel, (c) 2026 Payam Kalhor.
