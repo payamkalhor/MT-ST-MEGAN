@@ -55,7 +55,7 @@ Python packages: `graph-attention-student`, `visual_graph_datasets`, `pycomex`, 
    missing values), using the dataset generation tools described in the README of
    https://github.com/aimat-lab/megan_multitask and the `visual_graph_datasets` package. For a
    single-task run, use one target column; for the multitask run, use all target columns of the study.
-   2. Set `VISUAL_GRAPH_DATASET_PATH` and the target settings (`TARGET_NAMES`,
+2. Set `VISUAL_GRAPH_DATASET_PATH` and the target settings (`TARGET_NAMES`,
    `REGRESSION_REFERENCE`, `REGRESSION_LIMITS`, `NUM_TARGETS`) at the top of
    `vgd_multitask_megan.py`.
 3. Run `python vgd_multitask_megan.py`.
