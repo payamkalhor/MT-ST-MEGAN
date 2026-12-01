@@ -49,12 +49,9 @@ Python packages: `graph-attention-student`, `visual_graph_datasets`, `pycomex`, 
 
 ## Usage
 
-1. Prepare the dataset in the Visual Graph Dataset (VGD) format. A VGD is a folder in which every
-   molecule is stored as a graph (a JSON file) together with an image. It is created from a CSV file
-   with one column of SMILES strings and one or more columns of target values (empty cells for
-   missing values), using the dataset generation tools described in the README of
-   https://github.com/aimat-lab/megan_multitask and the `visual_graph_datasets` package. For a
-   single-task run, use one target column; for the multitask run, use all target columns of the study.
+1. Prepare a visual graph dataset (VGD): a folder of molecular graphs with their target values. See
+   https://github.com/aimat-lab/megan_multitask and the `visual_graph_datasets` package for how to
+   create one from a CSV file.
 2. Set `VISUAL_GRAPH_DATASET_PATH` and the target settings (`TARGET_NAMES`,
    `REGRESSION_REFERENCE`, `REGRESSION_LIMITS`, `NUM_TARGETS`) at the top of
    `vgd_multitask_megan.py`.
