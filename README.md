@@ -3,18 +3,21 @@
 Code accompanying the preprint **Multitask Neural Networks for Multi-Solvent Solubility
 Prediction: Joint Learning with Lipophilicity, Melting Point, and Hydration Free Energy**
 (P. Kalhor, 2026).
+Preprint: https://doi.org/10.26434/chemrxiv.15012822/v1
 This repository contains the script used to train multitask (MT) and single-task (ST)
 [MEGAN](https://arxiv.org/abs/2211.13236) graph neural network models on solubility (LogS),
 LogP, melting point and hydration free energy datasets.
 ## Citation
 
-If you use this code, please cite:
-
 ```bibtex
-@article{kalhor2026multitask,
-  title={Multitask Neural Networks for Multi-Solvent Solubility Prediction: Joint Learning with Lipophilicity, Melting Point, and Hydration Free Energy},
-  author={Kalhor, Payam},
-  year={2026}
+@misc{kalhor2026multitask,
+  author    = {Kalhor, Payam},
+  title     = {Multitask Neural Networks for Multi-Solvent Solubility Prediction: Joint Learning with Lipophilicity, Melting Point, and Hydration Free Energy},
+  year      = {2026},
+  publisher = {ChemRxiv},
+  doi       = {10.26434/chemrxiv.15012822/v1},
+  url       = {https://doi.org/10.26434/chemrxiv.15012822/v1},
+  note      = {Preprint}
 }
 ```
 
