@@ -46,6 +46,9 @@ J. Teufel, L. Torresi, P. Reiser, P. Friederich, *MEGAN: Multi-Explanation Graph
 
 Python packages: `graph-attention-student`, `visual_graph_datasets`, `pycomex`, `kgcnn`,
 `tensorflow`, `scikit-learn`, `matplotlib`, `numpy`.
+The experiments were run with Python 3.10.6, TensorFlow 2.9.1, graph-attention-student 0.11.0,
+visual-graph-datasets 0.8.0 and pycomex 0.8.0. The exact versions of the other packages were not
+recorded.
 
 ## Usage
 
