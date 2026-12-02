@@ -72,6 +72,13 @@ proprietary and are not redistributed. Users with a Reaxys licence can retrieve 
 
 The task names used in the script (for example `FreeSolv`, `delaney`, `MP`, `LogP`) are
 listed in `TARGET_SETTINGS` in `vgd_multitask_megan.py`.
+
+The data (16 of the 19 tasks) are available on Zenodo: https://doi.org/10.5281/zenodo.24731798.
+The files contain the SMILES strings and target values; convert them to a visual graph dataset as
+described under Usage. Since the three Reaxys-derived targets are not part of the public data,
+remove `Reaxys_ethanol`, `Reaxys_Benzene` and `Reaxys_Acetone` from `SELECTED_TARGETS` in
+`vgd_multitask_megan.py` for runs on the public data, and keep the order of the remaining targets
+the same as the order of the columns in your dataset.
 ## License
 
 MIT License, see `LICENSE`. Copyright (c) 2023 Jonas Teufel, (c) 2026 Payam Kalhor.
